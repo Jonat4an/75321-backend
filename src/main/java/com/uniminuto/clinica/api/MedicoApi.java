@@ -1,7 +1,6 @@
 package com.uniminuto.clinica.api;
 
 import com.uniminuto.clinica.entity.Medico;
-import com.uniminuto.clinica.entity.Usuario;
 import java.util.List;
 import org.apache.coyote.BadRequestException;
 import org.springframework.http.ResponseEntity;
@@ -32,4 +31,17 @@ public interface MedicoApi {
             @RequestParam String codigoEspecializacion
     ) throws BadRequestException;
 
+  /**
+     *
+     * @param numeroDocumento
+     * @return
+     * @throws BadRequestException
+     */
+    @RequestMapping(value = "/buscar-por-documento",
+            produces = {"application/json"},
+            consumes = {"application/json"},
+            method = RequestMethod.GET)
+    ResponseEntity<List<Medico>> obtenerMedicoPorDocumento(
+            @RequestParam String numeroDocumento
+    ) throws BadRequestException;
 }

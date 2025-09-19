@@ -42,4 +42,10 @@ public class MedicoServiceImpl implements MedicoService {
         return this.medicoRepository.findByEspecializacion(optEsp.get());
     }
 
+    @Override
+    public List<Medico> obtenerMedicoPorDocumento(String numeroDocumento) throws BadRequestException {      
+        //List<Medico> medico = this.medicoRepository.obtenerMedicoPorDocumento(numeroDocumento);
+        return this.medicoRepository.obtenerMedicoPorDocumento(numeroDocumento);
+    }
+
 }

@@ -31,5 +31,10 @@ public class MedicoApiController implements MedicoApi {
        return ResponseEntity.ok(this.medicoService
                .obtenerMedicosPorEspecializacion(codigoEspecializacion));
     }
+
+    @Override
+    public ResponseEntity<List<Medico>> obtenerMedicoPorDocumento(String numeroDocumento) throws BadRequestException {
+        return ResponseEntity.ok(this.medicoService.obtenerMedicoPorDocumento(numeroDocumento));
+    }
     
 }

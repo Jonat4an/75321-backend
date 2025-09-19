@@ -22,10 +22,26 @@ public class PacienteServiceImpl implements PacienteService {
     public List<Paciente> listarTodo() {
         return pacienteRepository.findAll();
     }
+    
 
     @Override
     public List<Paciente> obtenerPacientePorDocumento(String numeroDocumento) throws BadRequestException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return pacienteRepository.obtenerPacientePorDocumento(numeroDocumento);
+    }
+    
+    @Override
+    public List<Paciente> findAllByOrderByFechaNacimientoAsc() {
+        return pacienteRepository.findAllByOrderByFechaNacimientoAsc();
+    }
+
+    @Override
+    public List<Paciente> findAllByOrderByFechaNacimientoDesc() {
+        return pacienteRepository.findAllByOrderByFechaNacimientoDesc();
+    }
+
+    @Override
+    public List<Paciente> obtenerPacientePorGeneroTipDoc(String generoX, String tipoDocX) throws BadRequestException {
+        return pacienteRepository.obtenerPacientePorGeneroTipDoc(generoX, tipoDocX);
     }
 
 }

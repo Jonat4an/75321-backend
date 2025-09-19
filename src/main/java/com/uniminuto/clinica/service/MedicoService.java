@@ -14,4 +14,5 @@ public interface MedicoService {
 
     List<Medico> obtenerMedicosPorEspecializacion(String codigoEspec)
             throws BadRequestException;
+    List<Medico> obtenerMedicoPorDocumento(String numeroDocumento) throws BadRequestException;
 }

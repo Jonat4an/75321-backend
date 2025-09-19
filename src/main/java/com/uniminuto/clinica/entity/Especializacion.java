@@ -15,9 +15,9 @@ import lombok.Data;
  * Contiene la información de cada especialización registrada,
  * incluyendo nombre, descripción y un código único.
  */
+@Data
 @Entity
 @Table(name = "especializacion")
-@Data
 public class Especializacion implements Serializable {
 
     private static final long serialVersionUID = 1L;

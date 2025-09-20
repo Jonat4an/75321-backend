@@ -9,6 +9,7 @@ import java.util.List;
 import org.apache.coyote.BadRequestException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -24,6 +25,11 @@ public class PacienteApiControler implements PacienteApi {
     public ResponseEntity<List<Paciente>> listarPaciente() {
         return ResponseEntity.ok(this.pacienteService.listarTodo());
     }
+    @Override
+    public ResponseEntity<List<Paciente>> ListarPacientePorDocumento(String numeroDocumento)
+        throws BadRequestException {
+        return ResponseEntity.ok(this.pacienteService.obtenerPacientePorDocumento(numeroDocumento));
+    }
 
     @Override
     public ResponseEntity<List<Paciente>> 
@@ -31,5 +37,10 @@ public class PacienteApiControler implements PacienteApi {
                 throws BadRequestException{
        return ResponseEntity.ok(this.pacienteService
                .obtenerPacientePorDocumento(numeroDocumento));
+    }
+    @GetMapping("/ordenados-por-nacimiento")
+    public ResponseEntity<List<Paciente>> getPacientesOrdenadosPorNacimiento() {
+        List<Paciente> pacientes = this.pacienteService.listarPacientesOrdenadosPorNacimiento();
+        return ResponseEntity.ok(pacientes);
     }
 }

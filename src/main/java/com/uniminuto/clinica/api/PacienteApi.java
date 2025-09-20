@@ -43,7 +43,7 @@ public interface PacienteApi {
             method = RequestMethod.GET)
     ResponseEntity<List<Paciente>> findAllByOrderByFechaNacimientoAsc();
     
-    @RequestMapping(value = "/buscar-por-lol",
+    @RequestMapping(value = "/buscar-por-generoTipo ",
             produces = {"application/json"},
             consumes = {"application/json"},
             method = RequestMethod.GET)

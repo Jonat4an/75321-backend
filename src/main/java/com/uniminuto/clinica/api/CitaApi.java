@@ -37,6 +37,11 @@ public interface CitaApi {
             method = RequestMethod.GET)
     ResponseEntity<List<Cita>> listarCitas();
     
+    /**@RequestMapping(value = "/ordenar",
+            produces = {"application/json"},
+            consumes = {"application/json"},
+            method = RequestMethod.GET)
+    ResponseEntity<List<Cita>> findAllByOrderByFechaHoraDesc();**/
     
 /**    @RequestMapping(value = "/buscar-por-lol",
             produces = {"application/json"},

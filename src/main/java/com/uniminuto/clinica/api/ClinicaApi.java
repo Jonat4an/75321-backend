@@ -38,4 +38,10 @@ public interface ClinicaApi {
             method = RequestMethod.POST)
     ResponseEntity<Cita> crearCita(@PathVariable Integer pacienteId,
             @PathVariable Integer medicoId,@RequestBody Cita cita) throws BadRequestException;
+    
+    @RequestMapping(value = "/ordenar",
+            produces = {"application/json"},
+            consumes = {"application/json"},
+            method = RequestMethod.GET)
+    ResponseEntity<List<Cita>> findAllByOrderByFechaHoraAsc();
 }

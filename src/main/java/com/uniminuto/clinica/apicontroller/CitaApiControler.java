@@ -49,4 +49,9 @@ public class CitaApiControler implements CitaApi {
     public ResponseEntity<List<Cita>> listarCitas() {
         return ResponseEntity.ok(this.citaService.listarTodo());
     }
+
+    /**@Override
+    public ResponseEntity<List<Cita>> findAllByOrderByFechaHoraDesc() {
+        return ResponseEntity.ok(this.citaService.findAllByOrderByFechaHoraDesc());**/
+    
 }

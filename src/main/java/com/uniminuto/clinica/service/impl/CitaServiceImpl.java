@@ -30,4 +30,10 @@ public class CitaServiceImpl implements CitaService {
     public List<Cita> listarTodo() {
         return citaRepository.findAll();
     }
+
+    @Override
+    public List<Cita> findAllByOrderByFechaHoraAsc() {
+        return citaRepository.findAllByOrderByFechaHoraAsc();
+    
+    }
 }

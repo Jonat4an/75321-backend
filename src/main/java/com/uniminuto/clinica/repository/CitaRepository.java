@@ -5,6 +5,7 @@
 package com.uniminuto.clinica.repository;
 
 import com.uniminuto.clinica.entity.Cita;
+import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**
@@ -14,6 +15,15 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface CitaRepository  extends JpaRepository<Cita, Long> {
     
 
+    @Override
     Cita save(Cita cita); 
+
+    /**
+     *
+     * @return el orden de la cita de la más reciente a la mas lejana.
+     */
+    List<Cita> findAllByOrderByFechaHoraAsc();
+    
+        
     
 }

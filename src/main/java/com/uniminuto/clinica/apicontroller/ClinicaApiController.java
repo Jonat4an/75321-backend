@@ -45,10 +45,15 @@ public class ClinicaApiController implements ClinicaApi {
     
     @Override
     public ResponseEntity<Cita> crearCita(Integer pacienteId, Integer medicoId, Cita cita) throws BadRequestException{
-        List<Paciente> paciente = pacienteService.obtenerPacientePorDocumento(pacienteId.toString());
-        List<Medico> medico = medicoService.obtenerMedicoPorDocumento(medicoId.toString());
-        cita.setPaciente(paciente.getFirst());
-        cita.setMedico(medico.getFirst());
+        List<Paciente> pacientes = pacienteService.obtenerPacientePorDocumento(pacienteId.toString());
+        List<Medico> medicos = medicoService.obtenerMedicoPorDocumento(medicoId.toString());
+        cita.setPaciente(pacientes.getFirst());
+        cita.setMedico(medicos.getFirst());
         return ResponseEntity.ok(this.citaService.save(cita));
+    }
+
+    @Override
+    public ResponseEntity<List<Cita>> findAllByOrderByFechaHoraAsc() {
+        return ResponseEntity.ok(this.citaService.findAllByOrderByFechaHoraAsc());
     }
 }

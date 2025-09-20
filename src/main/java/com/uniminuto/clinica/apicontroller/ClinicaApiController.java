@@ -49,7 +49,8 @@ public class ClinicaApiController implements ClinicaApi {
         List<Medico> medicos = medicoService.obtenerMedicoPorDocumento(medicoId.toString());
         cita.setPaciente(pacientes.getFirst());
         cita.setMedico(medicos.getFirst());
-        return ResponseEntity.ok(this.citaService.save(cita));
+        //return ResponseEntity.ok(this.citaService.save(cita));
+        return null;
     }
 
     @Override

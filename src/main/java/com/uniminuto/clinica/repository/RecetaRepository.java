@@ -5,8 +5,6 @@
 package com.uniminuto.clinica.repository;
 
 import com.uniminuto.clinica.entity.Receta;
-import java.util.List;
-import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**
@@ -16,13 +14,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface RecetaRepository extends JpaRepository<Receta, Long> {
     
     /**
-     * Retorna los pacientes organizados por fecha de naciemiento de mayor a menor 
-     * 
-     * @param citaId
+     *
      * @param receta
-     * @return 
+     * @return
      */
-    List<Receta> crearReceta(Integer citaId, Receta receta);
-    Optional<Receta> obtenerRecetaPorCita(Integer citaId);
+    Receta save(Receta receta);
+    
     
 }

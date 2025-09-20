@@ -21,10 +21,10 @@ public class CitaServiceImpl implements CitaService {
     @Autowired
     private CitaRepository citaRepository;
 
-    @Override
-    public Cita save(Cita cita){
-        return citaRepository.save(cita);
-    }
+    //@Override
+    //public Cita save(Cita cita){
+    //    return citaRepository.save(cita);
+    //}
 
     @Override
     public List<Cita> listarTodo() {
@@ -35,5 +35,10 @@ public class CitaServiceImpl implements CitaService {
     public List<Cita> findAllByOrderByFechaHoraAsc() {
         return citaRepository.findAllByOrderByFechaHoraAsc();
     
+    }
+
+    @Override
+    public Cita save(Cita cita) {
+        return citaRepository.save(cita); 
     }
 }

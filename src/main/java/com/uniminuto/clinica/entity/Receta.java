@@ -11,6 +11,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
 import lombok.Data;
@@ -28,11 +29,23 @@ public class Receta implements Serializable {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
     private Integer id;
     
     @OneToOne
-    @JoinColumn(name = "cita_id", referencedColumnName = "id")
+    @JoinColumn(name = "cita_id")
     private Cita cita;
     
+    @ManyToOne
+    @JoinColumn(name = "medicamento_id", nullable = false)
+    private Medicamento medicamento;
+    
+    @Column(name = "dosis")
+    private String dosis;
+     
+    @Column(name = "indicaciones")
+    private String indicaciones; 
+    
+    @Column(name = "fecha_creacion_registro")
+    private String fechaCreacionRegistro; 
+
 }

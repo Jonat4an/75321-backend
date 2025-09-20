@@ -5,6 +5,7 @@
 package com.uniminuto.clinica.repository;
 
 import com.uniminuto.clinica.entity.Cita;
+import com.uniminuto.clinica.model.RespuestaRs;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -14,8 +15,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
  */
 public interface CitaRepository  extends JpaRepository<Cita, Long> {
     
-
-    @Override
+    /**
+     *
+     * @param cita
+     * @return
+     */
     Cita save(Cita cita); 
 
     /**
